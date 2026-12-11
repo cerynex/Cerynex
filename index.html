@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cerynex</title>
-<meta name="description" content="Cerynex — Türk yayıncıları yurt dışındaki takımlarla buluşturup dünya sahnesine taşıyan Türkiye merkezli yapı.">
-<meta property="og:title" content="Cerynex — Türk yayıncıları dünya sahnesine taşıyoruz">
-<meta property="og:description" content="Türk yayıncıları yurt dışındaki takımlarla buluşturan Türkiye merkezli yapı. Taking Turkish streamers to the world stage.">
+<title>Cerynex · Kick, Twitch ve YouTube için tek panel</title>
+<meta name="description" content="Cerynex Panel: Kick, Twitch ve YouTube için tek panel. Bot, OBS uyarıları, sohbet oyunları, yayın sağlığı ve ajans ekranı.">
+<meta property="og:title" content="Cerynex">
+<meta property="og:description" content="Kick, Twitch ve YouTube için tek panel. One panel for Kick, Twitch and YouTube.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.cerynex.net/">
 <meta property="og:site_name" content="Cerynex">
@@ -15,16 +15,18 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.cerynex.net/og.png">
-<meta name="theme-color" content="#08080c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080c'/%3E%3Cpath d='M16 4l10 6v12l-10 6-10-6V10z' fill='none' stroke='%23d4ff3a' stroke-width='2.4'/%3E%3Cpath d='M19.8 12.8A5 5 0 1 0 19.8 19.2' fill='none' stroke='%23f3f3f6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0E14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#08080c;--surface:#111118;--surface-2:#16161f;--line:#24242f;
-  --text:#f3f3f6;--muted:#9b9bad;--accent:#d4ff3a;--accent-ink:#0b0b0b;
-  --display:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;
+  --bg:#0B0E14;--surface:#121620;--surface-2:#171C28;--line:#232A38;
+  --text:#F3F5F8;--muted:#9AA3B2;--accent:#22D3EE;--accent-ink:#0B0E14;
+  --display:'Outfit',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;
   --r:18px;--max:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,10 +37,10 @@ a{color:inherit;text-decoration:none}
 @media(min-width:760px){.wrap{padding:0 32px}}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:50;background:rgba(8,8,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;letter-spacing:.08em;font-size:17px}
-.logo svg{width:26px;height:26px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;letter-spacing:.1em;font-size:18px}
+.logo svg{width:28px;height:28px}
 .links{display:none;gap:28px;font-size:14px;color:var(--muted);font-weight:600}
 .links a:hover{color:var(--text)}
 @media(min-width:860px){.links{display:flex}}
@@ -53,14 +55,16 @@ nav{position:sticky;top:0;z-index:50;background:rgba(8,8,12,.78);backdrop-filter
 .btn-ghost:hover{border-color:var(--muted)}
 .btn-sm{padding:9px 16px;font-size:13px}
 .nav-cta{display:none}
+.nav-panel{display:none}
+@media(min-width:360px){.nav-panel{display:inline-flex}}
 @media(min-width:560px){.nav-cta{display:inline-flex}}
 
 /* HERO */
 .hero{position:relative;padding:72px 0 56px;overflow:hidden}
 @media(min-width:760px){.hero{padding:120px 0 96px}}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);opacity:.55;pointer-events:none}
-.glow{position:absolute;width:520px;height:520px;right:-160px;top:-120px;background:radial-gradient(circle,rgba(212,255,58,.18),transparent 65%);pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(212,255,58,.3);padding:7px 14px;border-radius:999px;margin-bottom:24px}
+.glow{position:absolute;width:520px;height:520px;right:-160px;top:-120px;background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(34,211,238,.3);padding:7px 14px;border-radius:999px;margin-bottom:24px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,8.5vw,84px);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
@@ -99,7 +103,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,44px);lin
 .hero-alt{display:inline-block;margin-top:20px;font-size:14px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px}
 .hero-alt:hover{color:var(--text)}
 .panel{border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
-.panel.hl{border-color:rgba(212,255,58,.35);background:linear-gradient(180deg,rgba(212,255,58,.07),var(--surface) 55%)}
+.panel.hl{border-color:rgba(34,211,238,.35);background:linear-gradient(180deg,rgba(34,211,238,.07),var(--surface) 55%)}
 .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--line);color:var(--text);margin-bottom:18px}
 .panel.hl .tag{background:var(--accent);color:var(--accent-ink)}
 .panel h3{font-family:var(--display);font-size:clamp(22px,3.5vw,28px);font-weight:700;line-height:1.15;margin-bottom:22px}
@@ -121,7 +125,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,44px);lin
 .c{border:1px solid var(--line);border-radius:var(--r);padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface)}
 .c .code{font-family:var(--display);font-weight:800;font-size:34px;letter-spacing:.04em}
 .c .st{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.c.home{border-color:rgba(212,255,58,.4)}
+.c.home{border-color:rgba(34,211,238,.4)}
 .c.home .st{color:var(--accent)}
 .c.lock .code{color:transparent;-webkit-text-stroke:1px #3a3a48;filter:blur(.4px)}
 
@@ -129,11 +133,11 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,44px);lin
 .cards{display:grid;gap:16px;margin-top:44px}
 @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
 .card{border:1px solid var(--line);border-radius:var(--r);padding:28px;background:var(--surface)}
-.ico{width:44px;height:44px;border-radius:12px;background:rgba(212,255,58,.1);display:grid;place-items:center;margin-bottom:20px}
+.ico{width:44px;height:44px;border-radius:12px;background:rgba(34,211,238,.1);display:grid;place-items:center;margin-bottom:20px}
 .ico svg{width:22px;height:22px;stroke:var(--accent)}
 
 /* CONTACT */
-.contact{border:1px solid var(--line);border-radius:26px;padding:40px 24px;background:radial-gradient(ellipse at top right,rgba(212,255,58,.1),transparent 55%),var(--surface);text-align:center}
+.contact{border:1px solid var(--line);border-radius:26px;padding:40px 24px;background:radial-gradient(ellipse at top right,rgba(34,211,238,.1),transparent 55%),var(--surface);text-align:center}
 @media(min-width:760px){.contact{padding:72px 48px}}
 .contact h2{margin:0 auto}
 .contact .sub{margin:16px auto 0}
@@ -152,7 +156,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,44px);lin
 /* FOUNDER */
 .founder{display:grid;gap:28px;align-items:center;border:1px solid var(--line);border-radius:26px;padding:32px 24px;background:var(--surface)}
 @media(min-width:860px){.founder{grid-template-columns:220px 1fr;gap:48px;padding:56px}}
-.avatar{width:120px;height:120px;border-radius:28px;background:linear-gradient(135deg,var(--accent),#7fa80f);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:.02em}
+.avatar{width:120px;height:120px;border-radius:28px;background:linear-gradient(135deg,var(--accent),#0891B2);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:.02em}
 @media(min-width:860px){.avatar{width:220px;height:220px;border-radius:36px;font-size:68px}}
 .founder blockquote{font-family:var(--display);font-weight:500;font-size:clamp(17px,2.1vw,22px);line-height:1.5;letter-spacing:-.01em}
 .founder blockquote::before{content:"“";display:block;font-size:64px;line-height:.6;color:var(--accent);margin-bottom:10px}
@@ -162,7 +166,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,44px);lin
 /* FORM */
 .form-wrap{display:grid;gap:40px}
 @media(min-width:960px){.form-wrap{grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}}
-.form-card{border:1px solid var(--line);border-radius:26px;padding:24px;background:radial-gradient(ellipse at top right,rgba(212,255,58,.08),transparent 55%),var(--surface)}
+.form-card{border:1px solid var(--line);border-radius:26px;padding:24px;background:radial-gradient(ellipse at top right,rgba(34,211,238,.08),transparent 55%),var(--surface)}
 @media(min-width:760px){.form-card{padding:40px}}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;margin-bottom:24px;background:var(--bg)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
@@ -216,6 +220,16 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.panel-cta{margin-top:32px}
+.panel-note{margin-top:14px;font-size:13px;color:var(--muted)}
+.f-links{display:flex;gap:18px;flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero h1{max-width:16ch}
+.how{counter-reset:s}
+.agency{display:grid;gap:24px;align-items:center}
+@media(min-width:860px){.agency{grid-template-columns:1.2fr 1fr}}
+.contact-box{border:1px solid var(--line);border-radius:22px;padding:40px 28px;text-align:center;background:var(--surface)}
+.contact-box .mail{display:inline-block;margin-top:18px;font-family:var(--display);font-size:clamp(20px,4vw,28px);font-weight:600;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -223,23 +237,22 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 <nav>
   <div class="wrap nav-in">
     <a href="#top" class="logo" aria-label="Cerynex">
-      <svg viewBox="0 0 32 32" fill="none"><path d="M16 2l12 7v14l-12 7-12-7V9z" stroke="#d4ff3a" stroke-width="2.4"/><path d="M20.5 12.2A6 6 0 1 0 20.5 19.8" stroke="#f3f3f6" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <svg viewBox="10 10 80 80" aria-hidden="true"><path d="M68 16.4 58.9 25.5Q54.8 24 50 24Q39.2 24 31.6 31.6Q23.9 39.2 23.9 50Q23.9 55.3 25.8 59.8L25.2 59.2L16.4 68.1Q11.9 59.9 11.9 50Q11.9 34.3 23.1 23.1Q34.2 12 50 12Q59.9 12 68 16.4ZM40.2 74.2Q44.7 76 50 76Q54.8 76 58.9 74.5L68 83.6Q59.9 88 50 88Q40.1 88 32 83.6L40.8 74.8Z" fill="#FFFFFF"/><path d="M62.2 46.2 60.2 48.2 58.5 50 60.2 51.8 60.2 51.8 62.2 53.8 84.2 75.8 87.2 78.8Q89 80.5 89 83Q89 85.5 87.2 87.2Q85.5 89 83 89Q80.5 89 78.8 87.2L51.8 60.2L51.8 60.2L50 58.5L40 68.5Q39.9 68.5 39.9 68.5Q39.6 68.9 39.2 69.2L21.2 87.2Q19.5 89 17 89Q14.5 89 12.8 87.2Q11 85.5 11 83Q11 80.5 12.8 78.8L15.6 75.9L30.8 60.8Q31.1 60.4 31.5 60.1Q31.5 60.1 31.5 60.1L41.5 50L31.5 39.9Q32.9 37.4 35.1 35.1Q37.4 32.9 40 31.5L50 41.5L51.8 39.8L51.8 39.8L53.8 37.8L78.8 12.8Q80.5 11 83 11Q85.5 11 87.2 12.8Q89 14.5 89 17Q89 19.5 87.2 21.2L84.2 24.2ZM21.2 12.8 24.1 15.6Q21.7 17.4 19.6 19.6Q17.4 21.7 15.6 24.1L12.8 21.2Q11 19.5 11 17Q11 14.5 12.8 12.8Q14.5 11 17 11Q19.5 11 21.2 12.8Z" fill="#22D3EE"/></svg>
       CERYNEX
     </a>
     <div class="links">
-      <a href="#model" data-en="How it works">Model</a>
-      <a href="#yayincilar" data-en="Streamers">Yayıncılar</a>
-      <a href="#takimlar" data-en="Teams">Takımlar</a>
-      <a href="#menajerler" data-en="Managers">Menajerler</a>
-      <a href="#etkinlikler" data-en="Events">Etkinlikler</a>
-      <a href="#kurucu" data-en="Founder">Kurucu</a>
+      <a href="#ozellikler" data-en="Features">Özellikler</a>
+      <a href="#kurulum" data-en="How it works">Nasıl çalışır</a>
+      <a href="#ajanslar" data-en="Agencies">Ajanslar</a>
+      <a href="#iletisim" data-en="Contact">İletişim</a>
     </div>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Dil / Language">
         <button type="button" data-l="tr" class="on">TR</button>
         <button type="button" data-l="en">EN</button>
       </div>
-      <a href="#basvuru" class="btn btn-accent btn-sm nav-cta" data-en="Apply">Başvur</a>
+      <a href="https://panel.cerynex.net" class="btn btn-ghost btn-sm nav-panel" data-en="Log in">Giriş yap</a>
+      <a href="https://panel.cerynex.net" class="btn btn-accent btn-sm nav-cta" data-en="Try it free">Ücretsiz dene</a>
     </div>
   </div>
 </nav>
@@ -247,361 +260,137 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 <header class="hero" id="top">
   <div class="grid-bg"></div><div class="glow"></div>
   <div class="wrap" style="position:relative">
-    <div class="eyebrow"><span class="dot"></span><span data-en="Türkiye → World">Türkiye → Dünya</span></div>
-    <h1><span data-en="Taking Turkish streamers">Türk yayıncıları</span><span class="acc" data-en="to the world stage.">dünya sahnesine taşıyoruz.</span></h1>
-    <p class="lead" data-en="Cerynex is a Türkiye-based home for streamers. We bring Turkish creators into our roster and grow them by giving them the chance to create content with teams abroad.">Cerynex, Türkiye merkezli bir yayıncı yapısıdır. Türk yayıncıları bünyemize katar, yurt dışındaki takımlarla içerik üretme fırsatı sunarak onları büyütürüz.</p>
+    <div class="eyebrow"><span class="dot"></span><span>Kick · Twitch · YouTube</span></div>
+    <h1><span data-en="Three platforms,">Üç platform,</span> <span class="acc" data-en="one panel.">tek panel.</span></h1>
+    <p class="lead" data-en="Run your bot, OBS alerts, chat games and stream reports for Kick, Twitch and YouTube from one place. Setup takes a few minutes.">Kick, Twitch ve YouTube'daki botunu, OBS uyarılarını, sohbet oyunlarını ve yayın raporlarını tek yerden yönet. Kurulum birkaç dakika sürer.</p>
     <div class="cta-row">
-      <a href="#basvuru" data-pick="yayinci" class="btn btn-accent" data-en="I'm a streamer →">Yayıncıyım →</a>
-      <a href="#basvuru" data-pick="takim" class="btn btn-ghost" data-en="We're a team">Takımız</a>
+      <a href="https://panel.cerynex.net" class="btn btn-accent" data-en="Try it free →">Ücretsiz dene →</a>
+      <a href="#ozellikler" class="btn btn-ghost" data-en="See features">Özellikleri gör</a>
     </div>
-    <a href="#menajerler" class="hero-alt" data-en="Manager or agency abroad? Create content in Türkiye →">Yurt dışında menajer veya ajans mısınız? Türkiye'de içerik üretin →</a>
+    <a href="https://panel.cerynex.net/ajans" class="hero-alt" data-en="Are you an agency? Agency login →">Ajans mısınız? Ajans girişi →</a>
   </div>
 </header>
 
 <div class="ticker" aria-hidden="true">
   <div class="track">
-    <span>STREAM <i>✦</i> CONTENT <i>✦</i> GLOBAL TEAMS <i>✦</i> SHOWMATCH <i>✦</i> TÜRKİYE <i>✦</i> CREATORS <i>✦</i></span>
-    <span>STREAM <i>✦</i> CONTENT <i>✦</i> GLOBAL TEAMS <i>✦</i> SHOWMATCH <i>✦</i> TÜRKİYE <i>✦</i> CREATORS <i>✦</i></span>
+    <span>KICK <i>✦</i> TWITCH <i>✦</i> YOUTUBE <i>✦</i> BOT <i>✦</i> OBS <i>✦</i> CHAT GAMES <i>✦</i> STREAM HEALTH <i>✦</i></span>
+    <span>KICK <i>✦</i> TWITCH <i>✦</i> YOUTUBE <i>✦</i> BOT <i>✦</i> OBS <i>✦</i> CHAT GAMES <i>✦</i> STREAM HEALTH <i>✦</i></span>
   </div>
 </div>
 
-<section id="model">
+<section id="ozellikler">
   <div class="wrap">
     <div class="reveal">
-      <div class="kicker" data-en="How it works">Nasıl çalışıyor</div>
-      <h2 data-en="One bridge between Turkish creators and global teams.">Türk yayıncılar ile dünya takımları arasında tek köprü.</h2>
+      <div class="kicker" data-en="Features">Özellikler</div>
+      <h2 data-en="Everything your stream needs, in one place.">Yayınının ihtiyacı olan her şey, tek yerde.</h2>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M15 10h.01"/></svg></div>
+        <h3 data-en="One bot, three platforms">Tek bot, üç platform</h3>
+        <p data-en="Commands, timed messages, moderation, viewer points and animated giveaways.">Komutlar, zamanlı mesajlar, moderasyon, izleyici puanları ve animasyonlu çekilişler.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+        <h3 data-en="OBS alerts">OBS uyarıları</h3>
+        <p data-en="13 ready themes; a separate design per alert, with your own GIF, sound and text.">13 hazır tema; her uyarıya ayrı tasarım, kendi GIF'in, sesin ve yazın.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3 data-en="Stream health">Yayın sağlığı</h3>
+        <p data-en="Warns you instantly if your connection slows, OBS stalls or the stream drops.">İnternetin yavaşlarsa, OBS takılırsa ya da yayın koparsa anında haber verir.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></div>
+        <h3 data-en="Chat games">Sohbet oyunları</h3>
+        <p data-en="Parachute, boss battle, duels, tug of war and more; let your viewers play, not just watch.">Paraşüt, boss savaşı, düello, halat çekme ve daha fazlası; izleyicin sadece izlemesin, oynasın.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 data-en="Bot-attack shield">Bot saldırısı koruması</h3>
+        <p data-en="Detects fake-follow and spam attacks and stops them with one click.">Sahte takip ve spam saldırılarını algılar, tek tuşla durdurur.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3 data-en="For agencies">Ajanslar için</h3>
+        <p data-en="Live wall, weekly rankings, sponsor reports and media kits on one screen.">Canlı duvar, haftalık sıralama, sponsor raporları ve medya kiti tek ekranda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kurulum" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker" data-en="How it works">Nasıl çalışır</div>
+      <h2 data-en="Ready in three steps.">Üç adımda hazır.</h2>
     </div>
     <div class="steps">
       <div class="step reveal">
         <div class="num">01</div>
-        <h3 data-en="Streamers join Cerynex">Yayıncılar Cerynex'e katılır</h3>
-        <p data-en="Turkish streamers and creators become part of the Cerynex roster.">Türk yayıncılar ve içerik üreticileri Cerynex kadrosuna dahil olur.</p>
+        <h3 data-en="Log in">Giriş yap</h3>
+        <p data-en="Sign in with your Kick, Twitch or YouTube account. No new password needed.">Kick, Twitch ya da YouTube hesabınla giriş yap. Yeni şifre gerekmez.</p>
       </div>
       <div class="step reveal">
         <div class="num">02</div>
-        <h3 data-en="We match them with teams">Takımlarla eşleştiririz</h3>
-        <p data-en="Teams abroad choose the streamers they want to work with. Cerynex handles the rest.">Yurt dışındaki takımlar çalışmak istedikleri yayıncıları seçer, gerisini Cerynex yönetir.</p>
+        <h3 data-en="Add one link to OBS">OBS'e tek link ekle</h3>
+        <p data-en="Copy your overlay link and add it to OBS as a browser source.">Yayın ekranı linkini kopyala, OBS'e tarayıcı kaynağı olarak ekle.</p>
       </div>
       <div class="step reveal">
         <div class="num">03</div>
-        <h3 data-en="Content is created, everyone grows">İçerik üretilir, herkes büyür</h3>
-        <p data-en="Approved content reaches new audiences — for the streamer and for the team.">Onaylanan içerikler hem yayıncıyı hem takımı yeni kitlelere ulaştırır.</p>
+        <h3 data-en="Go live">Yayına başla</h3>
+        <p data-en="Your bot, alerts and games work on all three platforms at once.">Botun, uyarıların ve oyunların üç platformda birden çalışır.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="yayincilar" style="padding-top:0">
-  <div class="wrap">
-    <div class="split">
-      <div class="panel hl reveal">
-        <span class="tag" data-en="For streamers">Yayıncılar için</span>
-        <h3 data-en="Your next step is beyond the border.">Bir sonraki adımın sınırların ötesinde.</h3>
-        <ul class="list">
-          <li data-en="Create content with international teams">Yurt dışındaki takımlarla içerik üretme fırsatı</li>
-          <li data-en="Reach new audiences outside Türkiye">Türkiye dışında yeni kitlelere ulaşma</li>
-          <li data-en="Events, showmatches and giveaways">Etkinlikler, showmatch'ler ve çekilişler</li>
-          <li data-en="A team behind you that handles the talks">Görüşmeleri senin yerine yürüten bir ekip</li>
-        </ul>
-        <a class="btn btn-accent" data-pick="yayinci" href="#basvuru" data-en="Apply to join →">Kadroya başvur →</a>
-      </div>
-      <div class="panel reveal" id="takimlar">
-        <span class="tag" data-en="For teams">Takımlar için</span>
-        <h3 data-en="Reach the Turkish audience — on your terms.">Türk izleyiciye ulaşın, kendi şartlarınızla.</h3>
-        <ul class="list">
-          <li data-en="Work only with the streamers you choose">Sadece seçtiğiniz yayıncılarla çalışın</li>
-          <li data-en="Every piece of content needs your approval">Her içerik sizin onayınızdan geçer</li>
-          <li data-en="Flexible, per-event agreements — no fixed fee">Etkinlik bazlı esnek anlaşma, sabit ücret yok</li>
-          <li data-en="Jerseys or giveaway gear are welcome, never required">Forma veya çekiliş ekipmanı isteğe bağlı, zorunlu değil</li>
-        </ul>
-        <a class="btn btn-ghost" data-pick="takim" href="#basvuru" data-en="Talk to us →">Bizimle görüşün →</a>
-      </div>
-      <div class="panel reveal" id="menajerler">
-        <span class="tag" data-en="For managers & agencies">Menajer ve ajanslar için</span>
-        <h3 data-en="Want to create content in Türkiye?">Türkiye'de içerik mi üretmek istiyorsunuz?</h3>
-        <ul class="list">
-          <li data-en="Bring your talent to the Turkish audience">Temsil ettiğiniz isimleri Türk izleyiciyle buluşturun</li>
-          <li data-en="Joint streams and content with Turkish streamers">Türk yayıncılarla ortak yayın ve içerikler</li>
-          <li data-en="Cerynex handles local coordination and communication">Yerel organizasyon ve iletişimi Cerynex yürütür</li>
-          <li data-en="Flexible, per-project agreements">Proje bazlı esnek anlaşma</li>
-        </ul>
-        <a class="btn btn-ghost" data-pick="menajer" href="#basvuru" data-en="Plan a project →">Proje planlayalım →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
+<section id="ajanslar" style="padding-top:0">
   <div class="wrap">
     <div class="rule reveal">
-      <div class="k" data-en="Our core rule">Temel kuralımız</div>
-      <h2 data-en="No approval, no content.">Onay yoksa içerik yok.</h2>
-      <p data-en="Every piece of content and activity is published only with the team's approval. That's how we build trust.">Her içerik ve etkinlik yalnızca takımın onayıyla yayınlanır. Güveni böyle inşa ediyoruz.</p>
+      <div class="k" data-en="For agencies">Ajanslar için</div>
+      <h2 data-en="All your streamers, on one screen.">Bütün yayıncıların, tek ekranda.</h2>
+      <p data-en="Live wall, weekly rankings, sponsor reports and media kits. Add your streamers with a single invite link.">Canlı duvar, haftalık sıralama, sponsor raporları ve medya kitleri. Yayıncılarını tek bir davet linkiyle ekle.</p>
+      <a href="https://panel.cerynex.net/ajans" class="btn" style="margin-top:28px;background:var(--accent-ink);color:var(--text)" data-en="Agency login →">Ajans girişi →</a>
     </div>
   </div>
 </section>
 
-<section id="etkinlikler" style="padding-top:0">
+<section id="iletisim" style="padding-top:0">
   <div class="wrap">
-    <div class="reveal">
-      <div class="kicker" data-en="What we do">Neler yapıyoruz</div>
-      <h2 data-en="Content and events that cross borders.">Sınır tanımayan içerik ve etkinlikler.</h2>
-    </div>
-    <div class="cards">
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div>
-        <h3 data-en="Team content">Takım içerikleri</h3>
-        <p data-en="Turkish streamers creating content together with teams abroad.">Türk yayıncıların yurt dışı takımlarla birlikte ürettiği içerikler.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1 0-4h2M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 3h12v7a6 6 0 0 1-12 0z"/><path d="M12 16v4M8 21h8"/></svg></div>
-        <h3 data-en="Showmatches">Showmatch'ler</h3>
-        <p data-en="5v5 matches bringing players from Türkiye and abroad together. Coming soon.">Türkiye'den ve yurt dışından oyuncuları aynı maçta buluşturan 5v5 etkinlikler. Yakında.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></div>
-        <h3 data-en="Giveaways">Çekilişler</h3>
-        <p data-en="Giveaways for viewers in Türkiye and partner countries.">Türkiye'deki ve partner ülkelerdeki izleyicilere özel çekilişler.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="partnerler" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kicker" data-en="Partners">Partnerler</div>
-      <h2 class="p-empty" data-en="Our first partnerships are on the way.">İlk iş birliklerimiz yolda.</h2>
-      <h2 class="p-full" hidden data-en="Teams we work with.">Birlikte çalıştığımız takımlar.</h2>
-      <p class="sub p-empty" data-en="Every new partnership will be announced here first.">Her yeni iş birliği ilk olarak burada duyurulacak.</p>
-    </div>
-    <div class="partners" id="partnerGrid"></div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="kicker" data-en="Expansion">Genişleme</div>
-      <h2 data-en="Growing country by country.">Ülke ülke büyüyoruz.</h2>
-      <p class="sub" data-en="We start from Türkiye and announce every new country one by one. Stay tuned for the next one.">Türkiye'den başlıyor, her yeni ülkeyi tek tek duyuruyoruz. Sıradaki için takipte kalın.</p>
-    </div>
-    <div class="countries">
-      <div class="c home reveal"><div class="code">TR</div><div class="st" data-en="Home base">Merkez</div></div>
-      <div class="c lock reveal"><div class="code">??</div><div class="st" data-en="Coming soon">Yakında</div></div>
-      <div class="c lock reveal"><div class="code">??</div><div class="st" data-en="Coming soon">Yakında</div></div>
-      <div class="c lock reveal"><div class="code">??</div><div class="st" data-en="Coming soon">Yakında</div></div>
-    </div>
-  </div>
-</section>
-
-<section id="kurucu" style="padding-top:0">
-  <div class="wrap">
-    <div class="founder reveal">
-      <div class="avatar" aria-hidden="true">NCD</div>
-      <div>
-        <div class="kicker" data-en="Founder">Kurucu</div>
-        <blockquote data-en="Türkiye has a large and deeply engaged streaming audience, yet much of its talent never reaches beyond its borders. Cerynex exists to close that gap: a structure that connects Turkish streamers with international teams, built on transparency and approval at every step. Over the past year and a half, our conversations with streamers, managers and esports organizations across many countries have made one thing clear: this bridge is needed.">Türkiye güçlü ve son derece bağlı bir yayıncı ve izleyici kitlesine sahip, ancak bu yeteneğin büyük kısmı sınırların ötesine ulaşamıyor. Cerynex bu boşluğu kapatmak için var: Türk yayıncıları uluslararası takımlarla buluşturan, her adımında şeffaflığı ve karşılıklı onayı esas alan bir yapı. Son 1,5 yılda farklı ülkelerden yayıncılar, menajerler ve e-spor organizasyonlarıyla yürüttüğümüz görüşmeler tek bir şeyi net biçimde gösterdi: Bu köprüye ihtiyaç var.</blockquote>
-        <div class="f-name">Necat Can Dost</div>
-        <div class="f-role" data-en="Founder, Cerynex">Kurucu, Cerynex</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="basvuru" style="padding-top:0">
-  <div class="wrap form-wrap">
-    <div class="side reveal">
-      <div class="kicker" data-en="Apply">Başvuru</div>
-      <h2 data-en="Let's build it together.">Birlikte büyütelim.</h2>
-      <p class="sub" data-en="Streamer, team or manager — fill in the form and we'll get back to you.">Yayıncı, takım ya da menajer; formu doldur, sana dönüş yapalım.</p>
-      <ul class="side-list">
-        <li><b>01</b><span data-en="Fill in the form (takes 1 minute)">Formu doldur (1 dakika sürer)</span></li>
-        <li><b>02</b><span data-en="We review your application">Başvurunu inceleriz</span></li>
-        <li><b>03</b><span data-en="We contact you for a meeting">Görüşme için seninle iletişime geçeriz</span></li>
-      </ul>
+    <div class="contact-box reveal">
+      <div class="kicker" data-en="Contact">İletişim</div>
+      <h2 style="margin:10px auto 0" data-en="Questions or suggestions?">Soru ya da önerin mi var?</h2>
       <a class="mail" href="mailto:info@cerynex.net">info@cerynex.net</a>
     </div>
-
-    <div class="form-card reveal">
-      <form id="cxForm" name="basvuru" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-        <input type="hidden" name="form-name" value="basvuru">
-        <p hidden><label>Bot <input name="bot-field"></label></p>
-
-        <div class="seg" role="radiogroup">
-          <input type="radio" name="tur" id="t-y" value="Yayıncı" checked><label for="t-y" data-en="Streamer">Yayıncı</label>
-          <input type="radio" name="tur" id="t-t" value="Takım"><label for="t-t" data-en="Team">Takım</label>
-          <input type="radio" name="tur" id="t-m" value="Menajer"><label for="t-m" data-en="Manager">Menajer</label>
-        </div>
-
-        <div class="fields">
-          <div class="f"><label for="ad" data-en="Full name">Ad Soyad</label><input id="ad" name="ad" autocomplete="name" required></div>
-          <div class="f"><label for="eposta" data-en="Email">E-posta</label><input id="eposta" name="eposta" type="email" autocomplete="email" required></div>
-
-          <div class="grp" data-grp="yayinci">
-            <div class="f"><label for="platform" data-en="Main platform">Ana platform</label>
-              <select id="platform" name="platform" data-req>
-                <option value="" data-en="Select">Seç</option>
-                <option value="Kick">Kick</option><option value="Twitch">Twitch</option><option value="YouTube">YouTube</option><option value="TikTok">TikTok</option>
-                <option value="Diğer" data-en="Other">Diğer</option>
-              </select></div>
-            <div class="f"><label for="takipci" data-en="Followers">Takipçi sayısı</label>
-              <select id="takipci" name="takipci" data-req>
-                <option value="" data-en="Select">Seç</option>
-                <option value="0-10K">0 – 10K</option><option value="10K-50K">10K – 50K</option><option value="50K-250K">50K – 250K</option><option value="250K+">250K+</option>
-              </select></div>
-            <div class="f"><label for="kanal" data-en="Channel link">Kanal linki</label><input id="kanal" name="kanal" type="url" inputmode="url" placeholder="https://" data-req></div>
-            <div class="f"><label for="icerik" data-en="Main game / content">Ağırlıklı oyun / içerik</label><input id="icerik" name="icerik"></div>
-          </div>
-
-          <div class="grp" data-grp="takim" hidden>
-            <div class="f"><label for="takim" data-en="Team / organization">Takım / organizasyon</label><input id="takim" name="takim" data-req></div>
-            <div class="f"><label for="ulke" data-en="Country">Ülke</label><input id="ulke" name="ulke" data-req></div>
-            <div class="f full"><label for="rol" data-en="Your role">Rolünüz</label><input id="rol" name="rol"></div>
-          </div>
-
-          <div class="grp" data-grp="menajer" hidden>
-            <div class="f"><label for="ajans" data-en="Agency / company">Ajans / şirket</label><input id="ajans" name="ajans" data-req></div>
-            <div class="f"><label for="m-ulke" data-en="Country">Ülke</label><input id="m-ulke" name="menajer_ulke" data-req></div>
-            <div class="f full"><label for="temsil" data-en="Who do you represent?">Kimleri temsil ediyorsunuz?</label><input id="temsil" name="temsil" data-en-ph="Streamers, players, creators…" placeholder="Yayıncı, oyuncu, içerik üreticisi…"></div>
-            <div class="f full"><label for="proje" data-en="Project type">Proje türü</label>
-              <select id="proje" name="proje_turu" data-req>
-                <option value="" data-en="Select">Seç</option>
-                <option value="Ortak yayın / içerik" data-en="Joint stream / content">Ortak yayın / içerik</option>
-                <option value="Etkinlik / showmatch" data-en="Event / showmatch">Etkinlik / showmatch</option>
-                <option value="Marka / sponsor içeriği" data-en="Brand / sponsored content">Marka / sponsor içeriği</option>
-                <option value="Diğer" data-en="Other">Diğer</option>
-              </select></div>
-          </div>
-
-          <div class="f full"><label for="mesaj"><span data-en="Message">Mesaj</span> <span class="opt" data-en="(optional)">(isteğe bağlı)</span></label><textarea id="mesaj" name="mesaj"></textarea></div>
-        </div>
-
-        <label class="consent">
-          <input type="checkbox" name="kvkk" value="Onaylandı" id="kvkk" required>
-          <span><button type="button" id="kvkkOpen" data-en="I have read the privacy notice">Aydınlatma metnini</button> <span data-en="and agree to my data being used to process my application.">okudum, verilerimin başvurumun değerlendirilmesi için kullanılmasını kabul ediyorum.</span></span>
-        </label>
-
-        <button class="btn btn-accent submit" type="submit" data-en="Send application →">Başvuruyu gönder →</button>
-        <div class="form-msg" id="formMsg" role="status"></div>
-      </form>
-
-      <div class="done" id="formDone" hidden>
-        <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-        <div class="big" data-en="Application received!">Başvurun alındı!</div>
-        <p data-en="We'll get back to you as soon as possible.">En kısa sürede sana dönüş yapacağız.</p>
-      </div>
-    </div>
   </div>
 </section>
-
-<dialog id="kvkkDlg">
-  <div class="dlg-in">
-    <h3 data-en="Privacy Notice">KVKK Aydınlatma Metni</h3>
-    <p data-en="This notice explains how personal data submitted through the application form on cerynex.net is processed under Turkish Law No. 6698 on the Protection of Personal Data (KVKK).">Bu metin, cerynex.net üzerindeki başvuru formu ile paylaşılan kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında nasıl işlendiğini açıklar.</p>
-    <h4 data-en="Data controller">Veri sorumlusu</h4>
-    <p data-en="Cerynex – Necat Can Dost · info@cerynex.net">Cerynex – Necat Can Dost · info@cerynex.net</p>
-    <h4 data-en="Data we collect">İşlenen veriler</h4>
-    <p data-en="Name, email, channel/platform details, follower range, team/organization or agency name, country, role, represented talent, project type and your message.">Ad soyad, e-posta, kanal ve platform bilgileri, takipçi aralığı, takım/organizasyon veya ajans adı, ülke, rol, temsil edilen isimler, proje türü ve mesajın.</p>
-    <h4 data-en="Purpose and legal basis">Amaç ve hukuki sebep</h4>
-    <p data-en="Your data is processed only to review your application and contact you, based on your explicit consent and on taking steps prior to a possible agreement.">Verilerin yalnızca başvurunu değerlendirmek ve seninle iletişime geçmek amacıyla; açık rızan ve olası bir sözleşmenin kurulmasına yönelik adımlar hukuki sebebine dayanarak işlenir.</p>
-    <h4 data-en="Transfer and storage">Aktarım ve saklama</h4>
-    <p data-en="Form submissions are stored on the hosting provider's servers, which may be located abroad. Data is not shared with third parties for marketing and is deleted when no longer needed.">Form kayıtları, sitenin barındırma hizmeti sağlayıcısının yurt dışında bulunabilen sunucularında saklanır. Verilerin pazarlama amacıyla üçüncü kişilerle paylaşılmaz ve amaç ortadan kalktığında silinir.</p>
-    <h4 data-en="Your rights">Hakların</h4>
-    <p data-en="Under Article 11 of KVKK you may request information about, correction or deletion of your data by emailing info@cerynex.net.">KVKK'nın 11. maddesi kapsamındaki haklarını (bilgi talep etme, düzeltme, silme vb.) info@cerynex.net adresine yazarak kullanabilirsin.</p>
-    <button type="button" class="btn btn-accent" id="kvkkClose" data-en="Close">Kapat</button>
-  </div>
-</dialog>
 
 <footer>
   <div class="wrap f-in">
     <span>© 2026 Cerynex. <span data-en="All rights reserved.">Tüm hakları saklıdır.</span></span>
-    <a href="https://www.instagram.com/cerynexofficial/" target="_blank" rel="noopener">Instagram</a>
+    <div class="f-links">
+      <a href="https://panel.cerynex.net/gizlilik" data-en="Privacy policy">Gizlilik politikası</a>
+      <a href="https://panel.cerynex.net/kosullar" data-en="Terms of use">Kullanım koşulları</a>
+      <a href="https://www.instagram.com/cerynexofficial/" target="_blank" rel="noopener">Instagram</a>
+    </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  /* PARTNERLER: anlaşma imzalanınca buraya ekle, bölüm otomatik açılır.
-     Örnek: {name:'BetBoom Team', logo:'logos/betboom.png'} */
-  var PARTNERS=[];
-
-  var grid=document.getElementById('partnerGrid');
-  if(PARTNERS.length){
-    [].forEach.call(document.querySelectorAll('.p-empty'),function(e){e.hidden=true});
-    [].forEach.call(document.querySelectorAll('.p-full'),function(e){e.hidden=false});
-    PARTNERS.forEach(function(p){
-      var d=document.createElement('div');d.className='p-slot live reveal';
-      var i=document.createElement('img');i.src=p.logo;i.alt=p.name;d.appendChild(i);grid.appendChild(d);
-    });
-  }else{
-    for(var k=0;k<4;k++){
-      var d=document.createElement('div');d.className='p-slot reveal';
-      d.innerHTML='<div><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-en="Soon">Yakında</span></div>';
-      grid.appendChild(d);
-    }
-  }
-
-  var MSG={
-    tr:{need:'Lütfen zorunlu alanları doldur ve aydınlatma metnini onayla.',mail:'Lütfen geçerli bir e-posta gir.',fail:'Gönderilemedi. Lütfen info@cerynex.net adresine yaz.',sending:'Gönderiliyor…'},
-    en:{need:'Please fill in the required fields and accept the privacy notice.',mail:'Please enter a valid email.',fail:'Could not send. Please email info@cerynex.net.',sending:'Sending…'}
-  };
-  var lang='tr';
   var els=[].slice.call(document.querySelectorAll('[data-en]'));
   els.forEach(function(e){e.setAttribute('data-tr',e.textContent)});
   var btns=[].slice.call(document.querySelectorAll('.lang button'));
   function setLang(l){
     els.forEach(function(e){e.textContent=e.getAttribute(l==='en'?'data-en':'data-tr')});
-    [].forEach.call(document.querySelectorAll('[data-en-ph]'),function(e){
-      if(!e.hasAttribute('data-tr-ph'))e.setAttribute('data-tr-ph',e.placeholder);
-      e.placeholder=e.getAttribute(l==='en'?'data-en-ph':'data-tr-ph');
-    });
     document.documentElement.lang=l;
     btns.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)});
-    lang=l;msg.textContent='';
     try{localStorage.setItem('cx-lang',l)}catch(e){}
   }
-
-  /* FORM */
-  var form=document.getElementById('cxForm'),msg=document.getElementById('formMsg'),done=document.getElementById('formDone');
-  function setType(t){
-    document.getElementById({takim:'t-t',menajer:'t-m'}[t]||'t-y').checked=true;
-    [].forEach.call(document.querySelectorAll('[data-grp]'),function(g){
-      var on=g.getAttribute('data-grp')===t;g.hidden=!on;
-      [].forEach.call(g.querySelectorAll('[data-req]'),function(f){f.required=on});
-    });
-  }
-  [].forEach.call(document.querySelectorAll('input[name=tur]'),function(r){
-    r.addEventListener('change',function(){setType({'t-t':'takim','t-m':'menajer'}[r.id]||'yayinci')});
-  });
-  [].forEach.call(document.querySelectorAll('[data-pick]'),function(a){
-    a.addEventListener('click',function(){setType(a.getAttribute('data-pick'))});
-  });
-  setType('yayinci');
-
-  form.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    msg.className='form-msg';
-    if(!form.checkValidity()){
-      var bad=form.querySelector(':invalid');
-      msg.textContent=(bad&&bad.type==='email'&&bad.value)?MSG[lang].mail:MSG[lang].need;
-      msg.classList.add('err');if(bad)bad.focus();return;
-    }
-    var btn=form.querySelector('.submit');btn.disabled=true;msg.textContent=MSG[lang].sending;
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
-      .then(function(r){if(!r.ok)throw 0;form.hidden=true;done.hidden=false})
-      .catch(function(){msg.textContent=MSG[lang].fail;msg.classList.add('err')})
-      .then(function(){btn.disabled=false});
-  });
-
-  var dlg=document.getElementById('kvkkDlg');
-  document.getElementById('kvkkOpen').addEventListener('click',function(){dlg.showModal?dlg.showModal():dlg.setAttribute('open','')});
-  document.getElementById('kvkkClose').addEventListener('click',function(){dlg.close?dlg.close():dlg.removeAttribute('open')});
-  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
   btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-l'))})});
   var saved=null;try{saved=localStorage.getItem('cx-lang')}catch(e){}
   setLang(saved||((navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'));
-
   var io='IntersectionObserver' in window?new IntersectionObserver(function(en){
     en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
   },{threshold:.12}):null;
